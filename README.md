@@ -65,7 +65,11 @@ pip install requests
 
 1. **Collect matches with GitHub Code Search** (conservative, paginated)
 ```bash
-python3 main.py --query 'echo "base64 -D" filename:project.pbxproj' --out matches.json
+python3 main.py --query 'echo "base64 -D | base64 -D" filename:project.pbxproj' --out matches.json
+```
+OR (Another Type of encoding used of XCSSET Malware)
+```bash
+python3 main.py --query 'echo "xxd -p -r | xxd -p -r" filename:project.pbxproj' --out matches.json
 ```
 
 2. **Download & scan matched files**
